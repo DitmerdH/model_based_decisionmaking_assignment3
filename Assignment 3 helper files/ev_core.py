@@ -138,7 +138,10 @@ class EVAgent(Agent):
                 payoff += b
             else:
                 payoff += b
-        self.payoff = payoff
+
+        # degree-normalizing payoff, as per equation (2) in assignment
+        k_i = len(neighbor_agents)
+        self.payoff = payoff / k_i if k_i > 0 else payoff
 
     ####################################
     # Advance method
