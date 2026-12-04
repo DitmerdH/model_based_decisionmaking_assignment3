@@ -333,24 +333,7 @@ def set_initial_adopters(model, X0_frac, method="random", seed=None, high=True):
     raise ValueError(f"Unknown method: {method}")
 
 
-def set_hub_seeding(model, X0_frac, method="degree", seed=None, high=True):
-    
-    if method == "random":
-        idx = rng.choice(n, size=k, replace=False)
-        for i in idx:
-            agents[i].strategy = "C"
-        return
 
-    if method == "degree":
-        deg = dict(model.G.degree())
-        ordered_nodes = sorted(deg.keys(), key=lambda u: deg[u], reverse=high)
-        chosen = set(ordered_nodes[:k])
-        for a in agents:
-            if a.unique_id in chosen:
-                a.strategy = "C"
-        return
-
-    raise ValueError(f"Unknown method: {method}")
 
 
 
